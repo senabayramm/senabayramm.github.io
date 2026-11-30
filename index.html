@@ -1,242 +1,130 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daralan Evren: Dijital Sınırlama | NMED 3203</title>
-    <style>
-        :root {
-            --bg: #09090b;
-            --surface: #18181b;
-            --border: #27272a;
-            --text: #f4f4f5;
-            --accent: #6366f1;
-            --accent-glow: rgba(99, 102, 241, 0.4);
-        }
-
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .app-container {
-            text-align: center;
-            max-width: 800px;
-            width: 100%;
-            padding: 20px;
-            box-sizing: border-box;
-        }
-
-        h1 {
-            font-size: 1.5rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            margin-bottom: 6px;
-            background: linear-gradient(135deg, #818cf8, #c084fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        p.instruction {
-            font-size: 0.85rem;
-            color: #a1a1aa;
-            margin-bottom: 20px;
-        }
-
-        .canvas-wrapper {
-            position: relative;
-            width: 100%;
-            height: 400px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 0 30px var(--accent-glow);
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1), height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            margin: 0 auto;
-        }
-
-        canvas {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-
-        .controls-panel {
-            margin-top: 20px;
-            display: flex;
-            gap: 12px;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .btn-ctrl {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 10px 18px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            cursor: pointer;
-            border-radius: 8px;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        }
-
-        .btn-ctrl:hover {
-            background: var(--accent);
-            border-color: var(--accent);
-            box-shadow: 0 0 15px var(--accent-glow);
-            transform: translateY(-2px);
-        }
-
-        .btn-ctrl:active {
-            transform: translateY(0);
-        }
-
-        .status-bar {
-            margin-top: 15px;
-            font-size: 0.8rem;
-            color: #71717a;
-            letter-spacing: 0.5px;
-        }
-
-        footer {
-            position: absolute;
-            bottom: 15px;
-            font-size: 0.7rem;
-            color: #52525b;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sena Bayram · Sarmal</title>
+  <meta name="description" content="Sena Bayram'ın kişisel sitesi. Acele edersen dağılır, sakin kalırsan açılır.">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-element="hava">
 
-    <div class="app-container">
-        <h1>DARALAN EVREN</h1>
-        <p class="instruction">Fare ile gezinin veya aşağıdaki yön tuşlarını kullanın. Her eylem evreninizin sınırlarını daraltır.</p>
-        
-        <div class="canvas-wrapper" id="canvasBox">
-            <canvas id="simCanvas"></canvas>
-        </div>
+  <a class="atla" href="#hakkimda">İçeriğe geç</a>
 
-        <div class="controls-panel">
-            <button class="btn-ctrl" onclick="moveAvatar(0, -25)">Yukarı [W]</button>
-            <button class="btn-ctrl" onclick="moveAvatar(-25, 0)">Sol [A]</button>
-            <button class="btn-ctrl" onclick="moveAvatar(0, 25)">Aşağı [S]</button>
-            <button class="btn-ctrl" onclick="moveAvatar(25, 0)">Sağ [D]</button>
-        </div>
+  <!-- Arka plandaki spiral (p5.js burada çizer) -->
+  <div id="sarmal" aria-hidden="true"></div>
 
-        <div class="status-bar" id="statusText">Toplam Hamle: 0 | Kalan Sınır Alanı: %100</div>
-    </div>
+  <!-- ============ BAŞLIK & NAVİGASYON ============ -->
+  <header class="ust">
+    <a class="logo" href="#hero" aria-label="Sena Bayram, başa dön">
+      <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+        <path d="M20 20 m0 0 a2 2 0 0 1 2 2 a4 4 0 0 1 -4 4 a6 6 0 0 1 -6 -6 a8 8 0 0 1 8 -8 a10 10 0 0 1 10 10 a12 12 0 0 1 -12 12 a14 14 0 0 1 -14 -14"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>Sena Bayram</span>
+    </a>
+    <button class="menu-dugme" aria-expanded="false" aria-controls="menu">Menü</button>
+    <nav id="menu" aria-label="Ana menü">
+      <ul>
+        <li><a href="#hakkimda">Hakkımda</a></li>
+        <li><a href="#projeler">Projeler</a></li>
+        <li><a href="#akis">Spor &amp; Video</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <footer>NMED 3203 IMA Lab — Agency x Possibility</footer>
+  <main>
+    <!-- ============ HERO ============ -->
+    <section id="hero" class="hero" data-element="secili">
+      <p class="ust-yazi">Sena'yı tanımak bir sarmal gibidir.</p>
+      <h1>Acele edersen dağılır,<br>sakin kalırsan açılır.</h1>
 
-    <script>
-        const SETTINGS = {
-            SHRINK_RATE: 14,
-            MIN_LIMIT: 120,
-            GLOW_INTENSITY: 20
-        };
+      <p class="ipucu">Fareni ya da parmağını yavaşça gezdir. Hızlanırsan sarmal kaçar.
+        <span class="klavye-ipucu">Klavye: <kbd>1</kbd>–<kbd>4</kbd> element seçer, <kbd>Boşluk</kbd> rüzgâr estirir.</span></p>
 
-        const canvas = document.getElementById('simCanvas');
-        const ctx = canvas.getContext('2d');
-        const canvasBox = document.getElementById('canvasBox');
-        const statusText = document.getElementById('statusText');
+      <div class="elementler" role="group" aria-label="Sarmalın elementi">
+        <button data-sec="hava"   aria-pressed="true">🌬️ Hava</button>
+        <button data-sec="su"     aria-pressed="false">💧 Su</button>
+        <button data-sec="toprak" aria-pressed="false">🌱 Toprak</button>
+        <button data-sec="ates"   aria-pressed="false">🔥 Ateş</button>
+      </div>
 
-        let width = 750;
-        let height = 380;
-        
-        function resizeCanvas() {
-            canvas.width = width;
-            canvas.height = height;
-        }
-        resizeCanvas();
+      <div class="ilerleme">
+        <div class="cubuk" aria-hidden="true"><span id="cubuk-dolu"></span></div>
+        <p id="durum" role="status" aria-live="polite">Sarmal yeni açılıyor…</p>
+      </div>
+    </section>
 
-        let posX = width / 2;
-        let posY = height / 2;
-        let targetX = posX;
-        let targetY = posY;
-        let actionCount = 0;
-        let maxContainerWidth = 750;
+    <!-- ============ HAKKIMDA · TOPRAK ============ -->
+    <section id="hakkimda" class="bolum" data-element="toprak">
+      <p class="etiket">🌱 Toprak · kökler</p>
+      <h2>Hakkımda</h2>
+      <!-- BU METNİ KENDİ CÜMLELERİNLE YENİDEN YAZ -->
+      <p>Ben Sena. Yeni Medya ve İletişim 3. sınıf öğrencisiyim. Ben çok elementli bir insanım:
+        geceyi, kedileri, doğayı ve iyi bir yemeği seviyorum.</p>
+      <p>Doğadaki spiral desenlere bakmayı çok seviyorum: ayçiçeğinin ortası, bir salyangoz kabuğu,
+        kıvrılıp uyuyan bir kedi. Üretirken de böyle çalışıyorum: acele etmeden, katman katman,
+        merkezden dışarı doğru.</p>
+      <ul class="ilgiler" aria-label="İlgi alanlarım">
+        <li>Video çekmek</li><li>Kurgu</li><li>Spor</li><li>Gece</li><li>Kediler</li><li>Doğa</li><li>Spiraller</li>
+      </ul>
+    </section>
 
-        canvas.addEventListener('mousemove', (e) => {
-            const rect = canvas.getBoundingClientRect();
-            targetX = e.clientX - rect.left;
-            targetY = e.clientY - rect.top;
-        });
+    <!-- ============ PROJELER · ATEŞ ============ -->
+    <section id="projeler" class="bolum" data-element="ates">
+      <p class="etiket">🔥 Ateş · ürettiklerim</p>
+      <h2>Projeler</h2>
+      <p>Bu derste ürettiklerim. Kartlar sarmal sırasıyla, yavaşça açılır.</p>
 
-        function moveAvatar(dx, dy) {
-            targetX = Math.max(20, Math.min(width - 20, targetX + dx));
-            targetY = Math.max(20, Math.min(height - 20, targetY + dy));
-            triggerShrink();
-        }
+      <div class="kartlar">
+        <!-- Her proje için bu <article> bloğunu kopyala -->
+        <article class="kart">
+          <img src="assets/chrono-swarm.svg" alt="Chrono Swarm: koyu zeminde sürü hâlinde dönen renkli noktalar" width="600" height="400">
+          <div class="kart-yazi">
+            <h3>Chrono Swarm</h3>
+            <p>Sürü hâlinde hareket eden seslerle dijital bir müzik uygulaması.</p>
+            
+            <a href="https://senabayramm.github.io/interaktif/">Projeyi aç →</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-        window.addEventListener('keydown', (e) => {
-            const step = 30;
-            if (e.key === 'ArrowUp' || e.key === 'w') moveAvatar(0, -step);
-            if (e.key === 'ArrowDown' || e.key === 's') moveAvatar(0, step);
-            if (e.key === 'ArrowLeft' || e.key === 'a') moveAvatar(-step, 0);
-            if (e.key === 'ArrowRight' || e.key === 'd') moveAvatar(step, 0);
-        });
+    <!-- ============ SPOR & VİDEO · SU ============ -->
+    <section id="akis" class="bolum" data-element="su">
+      <p class="etiket">💧 Su · akış</p>
+      <h2>Spor &amp; Video</h2>
+      <!-- BU METNİ KENDİ CÜMLELERİNLE YENİDEN YAZ -->
+      <p>Spor yaparken de kurgu yaparken de aradığım şey aynı: ritim ve akış.
+        Bir antrenman da bir video da doğru temposunu bulduğunda akmaya başlar.</p>
+    </section>
 
-        function triggerShrink() {
-            actionCount++;
-            if (width > SETTINGS.MIN_LIMIT) {
-                width -= SETTINGS.SHRINK_RATE;
-                height -= SETTINGS.SHRINK_RATE * 0.5;
-                canvasBox.style.width = width + 'px';
-                canvasBox.style.height = height + 'px';
-                resizeCanvas();
-            }
-            let percentage = Math.max(15, Math.round((width / maxContainerWidth) * 100));
-            statusText.textContent = `Toplam Hamle: ${actionCount} | Kalan Sınır Alanı: %${percentage}`;
-        }
+    <!-- ============ İLETİŞİM · HAVA ============ -->
+    <section id="iletisim" class="bolum" data-element="hava">
+      <p class="etiket">🌬️ Hava · mesajın uçsun</p>
+      <h2>İletişim</h2>
+      <p id="kedi-yazi">Kedi uyanık, seni bekliyor. Bir mesaj bırak, rüzgâr getirsin.</p>
+      <ul class="iletisim-liste">
+        <li><a href="mailto:senab844844@gmail.com">✉️ senab844844@gmail.com</a></li>
+        <li><a href="https://www.instagram.com/senabayramm/" rel="noopener">📷 Instagram · @senabayramm</a></li>
+        <li><a href="https://github.com/senabayramm" rel="noopener">💻 GitHub · senabayramm</a></li>
+      </ul>
+    </section>
+  </main>
 
-        function animate() {
-            posX += (targetX - posX) * 0.1;
-            posY += (targetY - posY) * 0.1;
+  <!-- ============ ALTBİLGİ ============ -->
+  <footer class="alt">
+    <p>© 2026 Sena Bayram</p>
+    <p class="kucuk">
+      Sarmal <a href="https://p5js.org/">p5.js</a> ile çizildi ·
+      NMED 3203 Interactive Media Applications lab. ·
+      <a href="https://github.com/senabayramm/senabayramm.github.io#kaynaklar">Kaynaklar</a> ·
+      <a href="#hero">Başa dön ↑</a>
+    </p>
+  </footer>
 
-            ctx.fillStyle = '#18181b';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.strokeStyle = '#27272a';
-            ctx.lineWidth = 1;
-            for (let i = 0; i < canvas.width; i += 30) {
-                ctx.beginPath();
-                ctx.moveTo(i, 0);
-                ctx.lineTo(i, canvas.height);
-                ctx.stroke();
-            }
-
-            ctx.shadowColor = '#818cf8';
-            ctx.shadowBlur = SETTINGS.GLOW_INTENSITY;
-            ctx.fillStyle = '#6366f1';
-            ctx.beginPath();
-            ctx.arc(posX, posY, 12, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.shadowBlur = 0;
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath();
-            ctx.arc(posX, posY, 4, 0, Math.PI * 2);
-            ctx.fill();
-
-            requestAnimationFrame(animate);
-        }
-
-        animate();
-    </script>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+  <script src="assets/sarmal.js"></script>
 </body>
 </html>

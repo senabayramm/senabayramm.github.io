@@ -1,37 +1,48 @@
-# NMED 3203 · Interactive Media Applications (IMA) Lab
+# Sena Bayram · Sarmal
 
-**Student:** Sena Bayram (@senabayramm)  
-**Submission Date:** 10 November 2026
+Doğanın dört elementiyle açılan, acele edince dağılan bir sarmal: kişisel sitem.
 
----
+**Canlı site:** https://senabayramm.github.io/
 
-## 🌟 Assignment Submission: Chrono Swarm (Temporality × Emergence)
+## Etkileşim vaadi
 
-* **Live GitHub Pages URL:** [https://senabayramm.github.io/interaktif/](https://senabayramm.github.io/interaktif/)
-* **Design Rationale (353 words):** [RATIONALE.md](./RATIONALE.md) / [interaktif/RATIONALE.md](./interaktif/RATIONALE.md)
-* **Full Documentation & Live Change Cheat Sheet:** [interaktif/README.md](./interaktif/README.md)
+> Sena'yı tanımak bir sarmal gibidir: acele edersen dağılır, sakin kalırsan açılır.
 
-### Premise Combination
-* **Premise A — Temporality (04 · *Ghost Chase*):** Interaction happens in time. Pointer trajectories across eight musical strings (`S1–S8`) are replayed by three delayed Time Ghosts (`G1–G3`).
-* **Premise B — Emergence (07 · *Boundary Lines*):** Experience cannot be fully predetermined. Ten autonomous sound orbs flock dynamically, steer toward delayed ghosts, bounce off user-placed Bumpers (`B1–B6`), and pluck strings into unscripted melodies.
+Hero'da ayçiçeği deseninde (altın açı, 137,5°) dizilmiş bir sarmal var. Ziyaretçi imleci ya da parmağını hızlı oynatırsa noktalar kaçar ve sarmal geri sarılır. Sakin kalırsa sarmal büyür. %60'ı açılınca ortada kıvrılıp uyuyan bir kedi belirir. Ziyaretçi sarmalın elementini (hava, su, toprak, ateş) seçebilir. Sayfayı kaydırdıkça her bölüm kendi elementine geçer: Hakkımda toprak, Projeler ateş, Spor & Video su, İletişim hava. İletişim bölümüne gelince kedi uyanır.
 
-> **Premise Coupling Sentence:**  
-> *"Because of **Temporality**, the participant can sweep across musical strings to generate delayed Time Ghosts (`G1–G3`) that physically re-pluck the strings in time, and because of **Emergence**, that changes how ten autonomous sound orbs steer, flock, and bounce off Bumpers (`B1–B6`) to compose unscripted polyrhythmic music."*
+## Öncüller
 
----
+| Öncül | Davranışta | Kodda (`assets/sarmal.js`) |
+|---|---|---|
+| Karşılıklılık (Reciprocity) | Site ziyaretçinin hızını fark eder; hızlıysa noktalar kaçar, yavaşsa toplanır. | `hizOrt`, `AYAR.HIZ_ESIGI`, `AYAR.KACIS_YARICAP` |
+| Zamansallık (Temporality) | Sakin geçen süre sarmalı büyütür; kedi zamanla belirir; 19:00–06:00 arası gece modu. | `sakinlik`, `AYAR.TAM_ACILMA_SN`, `AYAR.KEDI_ESIGI`, `geceyiKontrolEt()` |
 
-## AI Usage Statement (Mandatory)
-* **Tools Used & Purposes:** I used Gemini (in Google Antigravity) to assist in modularizing the code (`config.js`, `rules.js`, `temporal.js`, `swarm.js`, `audio.js`, `render.js`, `main.js`), tuning the Web Audio dynamics compressor and delay network, and structuring the presentation live change controls.
-* **Rejected / Corrected Output:**
-  1. *Rejected Silent Geometric Lines:* The original AI output generated silent visual lines without sound. I replaced them with eight tuned pentatonic strings (`S1–S8`) and a 1-click audio unlock banner.
-  2. *Coupled Delayed Ghosts to Sound:* The AI only rendered ghosts visually. I updated `TEMPORAL.step` so that ghosts physically trigger delayed string plucks.
-  3. *Centralized Settings Object:* The AI code originally scattered hardcoded numbers across event listeners. I organized all parameters into `CONFIG` in `js/config.js` for instant live modification during the presentation.
+Birbirlerine bağlılar: sakinlik zamanı ilerletir, acele zamanı geri sarar (`AYAR.GERI_SARMA_HIZI`).
 
----
+## Kütüphaneler
 
-## Alternative Inputs & Accessibility
-* Full keyboard navigation: Arrow keys (`↑`, `↓`, `←`, `→`) move the cursor across strings `S1–S8`.
-* `Space` / `Enter` places or removes Bumpers (`B1–B6`).
-* `[` and `]` control Echo Memory; `Q` and `E` control Swarm Grouping.
-* `M` mutes/unmutes, `P` pauses/resumes, `T` changes time scale (`0.5×`, `1.0×`, `1.6×`), `C` clears bumpers, `R` resets state.
-* Screen reader live regions (`aria-live="polite"`) announce state changes. Meaning is never carried by color alone (all strings, ghosts, and bumpers carry alphanumeric labels).
+- **p5.js 1.9.4** (CDN, jsDelivr). Interaction Atlas'ta başladığım küme: **[KÜMENİN ADINI YAZ]**.
+- Değerlendirip kullanmadığım: **Three.js**, çünkü sarmal düz bir yüzeyde daha net okunuyor; 3B hem ağır hem de canlı değişiklikte bulmam zor olurdu. *(Kendi gerekçenle güncelle.)*
+
+## Erişilebilirlik
+
+- Klavye: `1` hava, `2` su, `3` toprak, `4` ateş; `Boşluk` rüzgâr (acele). Element düğmeleri Tab ile seçilebilir.
+- İçerik etkileşimsiz okunabilir; seçili element yalnızca renkle değil, kalın çerçeve ve alt çizgiyle de belirtilir.
+- `prefers-reduced-motion` açıksa sarmal hareketsiz ve baştan açık çizilir.
+- Gece modunu test etmek için: `https://senabayramm.github.io/?saat=22`
+
+## Projeler
+
+- [Chrono Swarm](https://senabayramm.github.io/interaktif/): sürü hâlinde hareket eden seslerle dijital bir müzik uygulaması.
+
+## Kaynaklar
+
+- p5.js: https://p5js.org/ (LGPL-2.1)
+- NMED 3203 Interactive Media Applications lab.: öncüller ve okumalar
+- Hallnäs, L. & Redström, J. (2001). Slow Technology.
+- Dubberly, H., Pangaro, P. & Haque, U. (2009). What is interaction?
+- Sarmal, kedi ve Chrono Swarm küçük resmi kodla çizildi.
+
+## Yapay zekâ notu
+
+**[KENDİN YAZ]** Hangi araçları ne için kullandığını yaz. Örnek: "Claude'u kod iskeleti ve rehberin çevirisi için kullandım." Bir de reddettiğin ya da düzelttiğin bir öneri ekle. Örnek: "Önerilen bir ayarı değiştirdim, çünkü…"

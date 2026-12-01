@@ -41,10 +41,10 @@ const SETTINGS = {
 // flicker:  trembling (fire)
 // spin:     rotation speed (radians per second)
 const ELEMENTS = {
-  earth: { colours: ["#e9762b", "#ffb347", "#ffe08a"], weight: 1.0, pull: 0.10, damping: 0.75, push: 3, wave: 0, breathe: 0,    flicker: 0,   spin: 0.02 },
-  water: { colours: ["#1fa2c4", "#5fe0f0", "#e0fbff"], weight: 0.9, pull: 0.04, damping: 0.88, push: 5, wave: 7, breathe: 0,    flicker: 0,   spin: 0.05 },
-  air:   { colours: ["#b9a6ff", "#ff9ad5", "#8fd3ff"], weight: 0.7, pull: 0.02, damping: 0.94, push: 8, wave: 0, breathe: 0.03, flicker: 0,   spin: 0.08 },
-  fire:  { colours: ["#ff3b3b", "#ff7a1a", "#ffd23f"], weight: 1.1, pull: 0.06, damping: 0.84, push: 7, wave: 0, breathe: 0,    flicker: 1.6, spin: 0.12 },
+  earth: { colours: ["#7a4a24", "#c98a3c", "#ecd29a"], weight: 1.0, pull: 0.10, damping: 0.75, push: 3, wave: 0, breathe: 0,    flicker: 0,   spin: 0.02 },
+  water: { colours: ["#1f5f73", "#3f9fb0", "#bfe6e8"], weight: 0.9, pull: 0.04, damping: 0.88, push: 5, wave: 7, breathe: 0,    flicker: 0,   spin: 0.05 },
+  air:   { colours: ["#6f5f92", "#c7b3d9", "#efe6f2"], weight: 0.7, pull: 0.02, damping: 0.94, push: 8, wave: 0, breathe: 0.03, flicker: 0,   spin: 0.08 },
+  fire:  { colours: ["#a4240e", "#e0701c", "#f6c04a"], weight: 1.1, pull: 0.06, damping: 0.84, push: 7, wave: 0, breathe: 0,    flicker: 1.6, spin: 0.12 },
 };
 
 
@@ -167,7 +167,7 @@ function draw() {
 
   // Suture line: the spiral outline up to the newest rib
   const thetaNow = lerp(thetaStart, thetaMax, (visible - 1) / (SETTINGS.RIBS_MAX - 1));
-  stroke(255, 248, 236, 210);
+  stroke(236, 220, 190, 200);
   strokeWeight(1.2);
   beginShape();
   for (let th = 0.2; th <= thetaNow; th += 0.05) {

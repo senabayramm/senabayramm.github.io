@@ -8,14 +8,14 @@ A personal site that grows like a shell: move slowly and it unfolds, rush and it
 
 > Slow down. It grows.
 
-The hero draws a shell as a logarithmic spiral, rib by rib. Calm movement grows it; fast movement scatters the ribs and winds the growth back. The visitor can switch the shell between four elements (Earth, Water, Air, Fire). Each element changes how the ribs behave and tints the whole site. After 19:00 the site switches to a night plate. The header mark turns as the shell grows, project cards appear one by one, and a small cat in the footer wakes up when you reach Contact.
+The hero draws a shell as a logarithmic spiral, rib by rib, on a dark collage of slowly drifting spirals. Calm movement grows it; fast movement scatters the ribs and winds the growth back. The visitor can switch the shell between four elements (Earth, Water, Air, Fire). Each element changes how the ribs behave and tints the hero. After 19:00 (or with the Night sky button) stars come out behind the shell. More things to press: Send a gust, Plant a sunflower, Start over; a Lift button in Fitness that lays a stone in a spiral for every rep; premise filters in My Projects; Shake the tree and a cat you can wake in Contact.
 
 ## Premises
 
 | Premise | In the experience | In the code (`assets/shell.js`) |
 |---|---|---|
 | Reciprocity | The site measures pointer speed and answers: rushing scatters the ribs. | `speed`, `SETTINGS.SPEED_LIMIT`, `SETTINGS.SCATTER_RADIUS` |
-| Temporality | Calm time grows the shell; rushing rewinds it; night plate after 19:00. | `calm`, `SETTINGS.SECONDS_TO_GROW`, `SETTINGS.REWIND_SPEED`, `checkNight()` |
+| Temporality | Calm time grows the shell; rushing rewinds it; stars after 19:00. | `calm`, `SETTINGS.SECONDS_TO_GROW`, `SETTINGS.REWIND_SPEED`, `checkNight()`; extra buttons in `assets/extras.js` |
 
 They depend on each other: calm behaviour moves time forward, hurried behaviour moves it back.
 
@@ -26,10 +26,10 @@ They depend on each other: calm behaviour moves time forward, hurried behaviour 
 
 ## Accessibility
 
-- Keyboard: `1` Earth, `2` Water, `3` Air, `4` Fire, `G` a gust (the keyboard version of rushing). Element buttons work with Tab and Enter.
+- Keyboard: `1` Earth, `2` Water, `3` Air, `4` Fire, `G` a gust (the keyboard version of rushing). Every button works with Tab and Enter.
 - All content is readable without the interaction. The selected element is shown by border and underline, not colour alone.
-- With `prefers-reduced-motion`, the shell is drawn fully grown and still.
-- Test the night plate: `https://senabayramm.github.io/?hour=22`
+- With `prefers-reduced-motion`, the shell is drawn fully grown and still, and the background and decorations stop moving.
+- Test the night sky: `https://senabayramm.github.io/?hour=22`
 
 ## Projects
 
@@ -43,7 +43,7 @@ They depend on each other: calm behaviour moves time forward, hurried behaviour 
 
 - p5.js — https://p5js.org/ (LGPL-2.1)
 - NMED 3203 Interactive Media Applications lab: premises and readings
-- Shell, sunflower, cat and the project thumbnails are drawn in code / SVG for this site.
+- Shell, collage pieces (tree rings, pebbles, sun, stained glass, swirl), sunflower, tree, cat, grass and project thumbnails are drawn in code / SVG for this site.
 - Hallnäs, L. & Redström, J. (2001). Slow Technology.
 - Dubberly, H., Pangaro, P. & Haque, U. (2009). What is interaction?
 

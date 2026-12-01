@@ -7,25 +7,17 @@
   <meta name="description" content="Portfolio of Sena Bayram. A site that grows like a shell: move slowly and it unfolds.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-element="earth">
-
-  <!-- Element symbols, drawn once and reused with <use> -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="sym-fire"  viewBox="0 0 40 40"><path d="M20 5 36 33H4Z"/></symbol>
-    <symbol id="sym-air"   viewBox="0 0 40 40"><path d="M20 5 36 33H4Z"/><path d="M9.6 21h20.8"/></symbol>
-    <symbol id="sym-water" viewBox="0 0 40 40"><path d="M4 7h32L20 35Z"/></symbol>
-    <symbol id="sym-earth" viewBox="0 0 40 40"><path d="M4 7h32L20 35Z"/><path d="M9.6 19h20.8"/></symbol>
-  </svg>
 
   <a class="skip" href="#about">Skip to content</a>
 
   <!-- ============ HEADER & NAVIGATION ============ -->
   <header class="site-header">
     <a class="mark" href="#top" aria-label="Sena Bayram, back to top">
-      <svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+      <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true">
         <path d="M21 20a1.5 1.5 0 0 1-1.5 1.5 3 3 0 0 1-3-3 4.5 4.5 0 0 1 4.5-4.5 6.5 6.5 0 0 1 6.5 6.5 9 9 0 0 1-9 9 12 12 0 0 1-12-12A15 15 0 0 1 22 2.5"
               fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
       </svg>
@@ -35,6 +27,7 @@
     <nav id="menu" aria-label="Main">
       <ul>
         <li><a href="#about">About Me</a></li>
+        <li><a href="#fitness">Fitness</a></li>
         <li><a href="#projects">My Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -44,20 +37,55 @@
   <main id="top">
     <!-- ============ HERO ============ -->
     <section class="hero" aria-labelledby="hero-title">
+      <!-- collage pieces around the shell -->
+      <img class="piece p-glass" src="assets/glass.svg" alt="">
+      <img class="piece p-sun"   src="assets/sun.svg" alt="">
+      <img class="piece p-swirl" src="assets/swirl.svg" alt="">
+
       <div class="hero-text">
         <p class="eyebrow">Sena Bayram · New Media &amp; Communication</p>
         <h1 id="hero-title">Slow down.<br><em>It grows.</em></h1>
         <p class="lede">This site grows the way a shell does, one layer at a time.
           Move gently and it unfolds. Rush, and it comes apart.</p>
 
+        <!-- Element buttons: small drawings, named for screen readers -->
         <div class="elements" role="group" aria-label="Choose an element">
-          <button data-element="earth" aria-pressed="true"  aria-label="Earth" title="Earth"><svg><use href="#sym-earth"/></svg></button>
-          <button data-element="water" aria-pressed="false" aria-label="Water" title="Water"><svg><use href="#sym-water"/></svg></button>
-          <button data-element="air"   aria-pressed="false" aria-label="Air"   title="Air"><svg><use href="#sym-air"/></svg></button>
-          <button data-element="fire"  aria-pressed="false" aria-label="Fire"  title="Fire"><svg><use href="#sym-fire"/></svg></button>
+          <button data-element="earth" aria-pressed="true" aria-label="Earth" title="Earth">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <ellipse cx="20" cy="31" rx="13" ry="6" fill="#8a5a34"/>
+              <ellipse cx="19" cy="21" rx="9" ry="5.5" fill="#c9a26b"/>
+              <ellipse cx="21" cy="12.5" rx="5.5" ry="3.8" fill="#7d8a86"/>
+            </svg>
+          </button>
+          <button data-element="water" aria-pressed="false" aria-label="Water" title="Water">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M20 4C14 13 9 19 9 25a11 11 0 0 0 22 0c0-6-5-12-11-21Z" fill="#3f9fb0"/>
+              <path d="M15 25a5 5 0 0 0 5 5" fill="none" stroke="#d6f2f3" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button data-element="air" aria-pressed="false" aria-label="Air" title="Air">
+            <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-width="3" stroke-linecap="round">
+              <path d="M5 14h20a5 5 0 1 0-5-5" stroke="#c7b3d9"/>
+              <path d="M5 22h27a4.5 4.5 0 1 1-4.5 4.5" stroke="#efe6f2"/>
+              <path d="M8 30h11" stroke="#9f8cc0"/>
+            </svg>
+          </button>
+          <button data-element="fire" aria-pressed="false" aria-label="Fire" title="Fire">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M20 3c2 7 11 11 11 21a11 11 0 0 1-22 0c0-6 3-9 5-12 0 4 2 6 4 6-1-6 0-10 2-15Z" fill="#e0701c"/>
+              <path d="M20 19c1 4 6 6 6 10a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3 0-5 1-7Z" fill="#f6c04a"/>
+            </svg>
+          </button>
+        </div>
+        <div class="actions" role="group" aria-label="Play with the shell">
+          <button id="btn-gust">Send a gust</button>
+          <button id="btn-plant">Plant a sunflower</button>
+          <button id="btn-night" aria-pressed="false">Night sky</button>
+          <button id="btn-reset">Start over</button>
         </div>
         <p class="keys">Keys <kbd>1</kbd>–<kbd>4</kbd> change the element · <kbd>G</kbd> sends a gust</p>
       </div>
+      <div class="garden" id="garden" aria-hidden="true"><div class="grass"></div></div>
 
       <figure class="hero-figure">
         <div id="shell" aria-hidden="true"></div>
@@ -68,38 +96,124 @@
       </figure>
     </section>
 
-    <!-- ============ ABOUT ME · EARTH ============ -->
+    <!-- ============ ABOUT ME ============ -->
     <section id="about" class="section about" aria-labelledby="about-title">
-      <div class="section-head">
-        <svg class="sym" aria-hidden="true"><use href="#sym-earth"/></svg>
-        <h2 id="about-title">About Me</h2>
-      </div>
-      <div class="about-grid">
+      <div class="split">
         <div>
+          <h2 id="about-title">About Me</h2>
           <!-- REWRITE THIS IN YOUR OWN WORDS -->
           <p class="intro">I'm Sena Bayram, a third-year New Media and Communication student.
             I work with moving images: shooting, editing and finding the rhythm of a piece.</p>
           <p>I'm increasingly interested in interfaces that respond to the people using them,
             where timing matters as much as layout. I build in layers: start from a small core,
-            then let every pass add structure.</p>
+            then let every pass add structure, the way a tree adds a ring each year.</p>
           <ul class="tags" aria-label="Areas of interest">
             <li>Video production</li><li>Editing &amp; motion</li><li>Interactive media</li>
-            <li>Creative coding</li><li>Sports content</li>
+            <li>Creative coding</li><li>Fitness</li>
           </ul>
         </div>
-        <img class="sunflower" src="assets/sunflower.svg" alt="" width="200" height="300">
+        <figure class="art">
+          <img class="disc big" src="assets/tree-rings.svg" alt="Cross-section of a tree trunk showing its growth rings">
+          <img class="disc small s-sunflower" src="assets/sunflower-stem.svg" alt="Sunflower">
+        </figure>
+      </div>
+      <div class="about-more">
+        <dl class="stats">
+          <div><dt>3rd</dt><dd>year, New Media &amp; Communication</dd></div>
+          <div><dt>5</dt><dd>interactive projects this semester</dd></div>
+          <div><dt>4</dt><dd>elements, one spiral</dd></div>
+        </dl>
+
+        <div class="about-cols">
+          <div class="how">
+            <h3>How I work</h3>
+            <ol>
+              <li><span class="step">01</span><div><strong>Start small</strong><p>One core idea, one gesture, one shot.</p></div></li>
+              <li><span class="step">02</span><div><strong>Add in layers</strong><p>Each pass adds structure: sound, timing, colour.</p></div></li>
+              <li><span class="step">03</span><div><strong>Let it breathe</strong><p>Test it with people, then cut what doesn't hold.</p></div></li>
+            </ol>
+          </div>
+
+          <div class="toolkit">
+            <h3>Toolkit</h3>
+            <ul class="tools">
+              <li>Camera &amp; shooting</li><li>Video editing</li><li>p5.js</li>
+              <li>JavaScript</li><li>HTML &amp; CSS</li><li>GitHub Pages</li>
+            </ul>
+            <h3>Visual references</h3>
+            <ul class="refs">
+              <li><img src="assets/tree-rings.svg" alt=""><span>Tree rings</span></li>
+              <li><img src="assets/sunflower.svg" alt=""><span>Sunflowers</span></li>
+              <li><img src="assets/pebbles.svg" alt=""><span>Stone spirals</span></li>
+              <li><img src="assets/glass.svg" alt=""><span>Stained glass</span></li>
+              <li><img src="assets/sun.svg" alt=""><span>Sun motifs</span></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ============ MY PROJECTS · FIRE ============ -->
+    <!-- ============ FITNESS ============ -->
+    <section id="fitness" class="section fitness" aria-labelledby="fitness-title">
+      <div class="split reverse">
+        <figure class="art">
+          <img class="disc big" src="assets/pebbles.svg" alt="Coloured pebbles laid out in a spiral on sand">
+        </figure>
+        <div>
+          <h2 id="fitness-title">Fitness</h2>
+          <!-- REWRITE THIS IN YOUR OWN WORDS -->
+          <p class="intro">Training is where I practise the same idea as this site: steady,
+            repeated effort, one session at a time.</p>
+          <div class="workout">
+            <svg class="dumbbell" id="dumbbell" viewBox="0 0 120 50" aria-hidden="true">
+              <rect x="22" y="22" width="76" height="6" rx="3" fill="#b3a385"/>
+              <rect x="8" y="8" width="12" height="34" rx="4" fill="#e0701c"/>
+              <rect x="0" y="14" width="10" height="22" rx="3" fill="#a4240e"/>
+              <rect x="100" y="8" width="12" height="34" rx="4" fill="#e0701c"/>
+              <rect x="110" y="14" width="10" height="22" rx="3" fill="#a4240e"/>
+            </svg>
+            <div class="workout-text">
+              <p class="reps"><span id="rep-count">0</span> reps</p>
+              <p id="rep-note" class="rep-note" role="status" aria-live="polite">Every rep lays a stone in the spiral.</p>
+              <div class="workout-buttons">
+                <button id="btn-lift">Lift</button>
+                <button id="btn-rest" class="ghost">Rest</button>
+              </div>
+            </div>
+            <svg class="rep-spiral" id="rep-spiral" viewBox="0 0 200 200" aria-hidden="true"></svg>
+          </div>
+          <div class="pillars">
+            <article>
+              <h3>Strength</h3>
+              <p>Regular gym training, built up gradually rather than all at once.</p>
+            </article>
+            <article>
+              <h3>Consistency</h3>
+              <p>Small sessions that add up, like rings in a trunk or stones in a spiral.</p>
+            </article>
+            <article>
+              <h3>On camera</h3>
+              <p>Filming and editing training content, where movement meets my video work.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MY PROJECTS ============ -->
     <section id="projects" class="section projects" aria-labelledby="projects-title">
-      <div class="section-head">
-        <svg class="sym" aria-hidden="true"><use href="#sym-fire"/></svg>
-        <h2 id="projects-title">My Projects</h2>
+      <h2 id="projects-title">My Projects</h2>
+      <p class="sub">Course work for NMED 3203 Interactive Media Applications.</p>
+      <div class="filters" role="group" aria-label="Filter projects by premise">
+        <button data-filter="all" aria-pressed="true">All</button>
+        <button data-filter="agency" aria-pressed="false">Agency</button>
+        <button data-filter="feedback" aria-pressed="false">Feedback</button>
+        <button data-filter="reciprocity" aria-pressed="false">Reciprocity</button>
+        <button data-filter="temporality" aria-pressed="false">Temporality</button>
       </div>
       <div class="cards">
         <!-- Copy one <article> for every course project -->
-        <article class="card">
+        <article class="card" data-premise="temporality emergence">
           <img src="assets/chrono-swarm.svg" alt="Chrono Swarm: eight glowing strings with orbs drifting between them" width="600" height="400">
           <div class="card-text">
             <p class="card-meta">Temporality × Emergence</p>
@@ -108,7 +222,7 @@
             <a href="interaktif/">Open project <span aria-hidden="true">→</span></a>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-premise="agency">
           <img src="assets/ecosystem.svg" alt="Ecosystem Equilibrium: translucent green cells of different sizes" width="600" height="400">
           <div class="card-text">
             <p class="card-meta">Premise study · Agency</p>
@@ -117,7 +231,7 @@
             <a href="ecosystem/">Open project <span aria-hidden="true">→</span></a>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-premise="feedback">
           <img src="assets/feedback.svg" alt="Thermal Equilibrium: curved bands moving from cool blue to hot orange" width="600" height="400">
           <div class="card-text">
             <p class="card-meta">Premise study · Feedback</p>
@@ -126,7 +240,7 @@
             <a href="feedback/">Open project <span aria-hidden="true">→</span></a>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-premise="reciprocity">
           <img src="assets/reciprocity.svg" alt="Echo &amp; Tone Resonance: two sets of overlapping concentric rings" width="600" height="400">
           <div class="card-text">
             <p class="card-meta">Premise study · Reciprocity</p>
@@ -135,7 +249,7 @@
             <a href="reciprocity/">Open project <span aria-hidden="true">→</span></a>
           </div>
         </article>
-        <article class="card">
+        <article class="card" data-premise="temporality">
           <img src="assets/temporality.svg" alt="Temporal Ghosting: a light trace fading as it moves across a dark ground" width="600" height="400">
           <div class="card-text">
             <p class="card-meta">Premise study · Temporality</p>
@@ -147,51 +261,63 @@
       </div>
     </section>
 
-    <!-- ============ CONTACT · AIR ============ -->
+    <!-- ============ CONTACT ============ -->
     <section id="contact" class="section contact" aria-labelledby="contact-title">
-      <div class="section-head">
-        <svg class="sym" aria-hidden="true"><use href="#sym-air"/></svg>
+      <img class="piece p-swirl2" src="assets/swirl.svg" alt="">
+      <div class="contact-inner">
         <h2 id="contact-title">Contact</h2>
+        <p class="intro">Open to collaborations, video work and internships.</p>
+        <ul class="contact-list">
+          <li><span>Email</span><a href="mailto:senab844844@gmail.com">senab844844@gmail.com</a></li>
+          <li><span>Instagram</span><a href="https://www.instagram.com/senabayramm/" rel="noopener">@senabayramm</a></li>
+          <li><span>GitHub</span><a href="https://github.com/senabayramm" rel="noopener">senabayramm</a></li>
+        </ul>
       </div>
-      <div class="contact-grid">
-        <div>
-          <p class="intro">Open to collaborations, video work and internships.</p>
-          <ul class="contact-list">
-            <li><span>Email</span><a href="mailto:senab844844@gmail.com">senab844844@gmail.com</a></li>
-            <li><span>Instagram</span><a href="https://www.instagram.com/senabayramm/" rel="noopener">@senabayramm</a></li>
-            <li><span>GitHub</span><a href="https://github.com/senabayramm" rel="noopener">senabayramm</a></li>
-          </ul>
-        </div>
-
-        <!-- A small orange cat. Asleep until you reach Contact. -->
-        <svg class="cat" viewBox="0 0 160 100" width="160" height="100" aria-hidden="true">
-          <path d="M150 74c10 6 4 18-14 18H46" fill="none" stroke="#c4620f" stroke-width="7" stroke-linecap="round"/>
-          <path d="M30 88c-8-30 14-56 56-56 36 0 60 18 60 40 0 12-8 18-20 18H40c-6 0-9-1-10-2Z" fill="#f59e42" stroke="#8a4410" stroke-width="2.5"/>
-          <path d="M70 36c2 10 0 20-4 28M92 34c2 12 0 24-4 34M114 40c2 12 0 24-4 32" fill="none" stroke="#d9741c" stroke-width="5" stroke-linecap="round"/>
-          <path d="M18 90c-8-6-10-20-4-32l2-22 12 13c7-3 15-3 22 0l12-13 2 22c6 12 4 26-6 32Z" fill="#f59e42" stroke="#8a4410" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M20 40l4 10M56 40l-4 10" stroke="#ffc9a0" stroke-width="4" stroke-linecap="round"/>
-          <g class="eyes-closed" fill="none" stroke="#5a2a08" stroke-width="2.2" stroke-linecap="round">
-            <path d="M24 66q4 3 8 0"/><path d="M44 66q4 3 8 0"/>
+      <div class="scene">
+        <svg class="tree" id="tree" viewBox="0 0 260 300" aria-hidden="true">
+          <path d="M120 300 C124 250 116 210 122 170 C110 150 92 140 78 132 M122 190 C140 168 160 160 182 150 M122 170 C126 150 130 130 128 110" fill="none" stroke="#5a3418" stroke-width="16" stroke-linecap="round"/>
+          <path d="M112 300 h22 c-2-40 0-80 4-110 h-26 c4 30 2 70 0 110Z" fill="#6b3f1d"/>
+          <g class="canopy">
+            <circle cx="70"  cy="118" r="46" fill="#3f6b2f"/>
+            <circle cx="190" cy="130" r="44" fill="#4f7d34"/>
+            <circle cx="130" cy="78"  r="62" fill="#5e8f3a"/>
+            <circle cx="96"  cy="150" r="36" fill="#4a7a32"/>
+            <circle cx="162" cy="160" r="34" fill="#3f6b2f"/>
+            <path d="M130 78a4 4 0 0 1 4 4 8 8 0 0 1-8 8 12 12 0 0 1-12-12 16 16 0 0 1 16-16 20 20 0 0 1 20 20 24 24 0 0 1-24 24" fill="none" stroke="#9cc46a" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="60" cy="100" r="5" fill="#e0701c"/><circle cx="200" cy="120" r="5" fill="#e0701c"/><circle cx="150" cy="50" r="5" fill="#e0701c"/>
           </g>
-          <g class="eyes-open">
-            <ellipse cx="28" cy="65" rx="4" ry="5" fill="#7ed957" stroke="#3a5a12" stroke-width="1.5"/>
-            <ellipse cx="48" cy="65" rx="4" ry="5" fill="#7ed957" stroke="#3a5a12" stroke-width="1.5"/>
-            <path d="M28 62v6M48 62v6" stroke="#1a1a1a" stroke-width="2"/>
-          </g>
-          <path d="M37 74l-3 3h6Z" fill="#e2557a"/>
         </svg>
+        <button class="cat-button" id="btn-cat" aria-label="Pet the cat">
+      <!-- A small cat, curled like a spiral. Asleep until you reach Contact. -->
+      <svg class="cat" viewBox="0 0 160 100" aria-hidden="true">
+        <path d="M150 74c10 6 4 18-14 18H46" fill="none" stroke="#a5561a" stroke-width="7" stroke-linecap="round"/>
+        <path d="M30 88c-8-30 14-56 56-56 36 0 60 18 60 40 0 12-8 18-20 18H40c-6 0-9-1-10-2Z" fill="#d98a3e" stroke="#5a2a08" stroke-width="2.5"/>
+        <path d="M70 36c2 10 0 20-4 28M92 34c2 12 0 24-4 34M114 40c2 12 0 24-4 32" fill="none" stroke="#b5641f" stroke-width="5" stroke-linecap="round"/>
+        <path d="M18 90c-8-6-10-20-4-32l2-22 12 13c7-3 15-3 22 0l12-13 2 22c6 12 4 26-6 32Z" fill="#d98a3e" stroke="#5a2a08" stroke-width="2.5" stroke-linejoin="round"/>
+        <g class="eyes-closed" fill="none" stroke="#3a1a06" stroke-width="2.2" stroke-linecap="round">
+          <path d="M24 66q4 3 8 0"/><path d="M44 66q4 3 8 0"/>
+        </g>
+        <g class="eyes-open">
+          <ellipse cx="28" cy="65" rx="4" ry="5" fill="#9bc95a" stroke="#2f4a10" stroke-width="1.5"/>
+          <ellipse cx="48" cy="65" rx="4" ry="5" fill="#9bc95a" stroke="#2f4a10" stroke-width="1.5"/>
+          <path d="M28 62v6M48 62v6" stroke="#1a1a1a" stroke-width="2"/>
+        </g>
+        <path d="M37 74l-3 3h6Z" fill="#c4566e"/>
+      </svg>
+        </button>
+        <span class="bubble" id="bubble" role="status" aria-live="polite"></span>
+        <div class="grass"></div>
       </div>
+      <div class="scene-buttons">
+        <button id="btn-shake">Shake the tree</button>
+      </div>
+
+
     </section>
   </main>
 
-  <!-- ============ FOOTER · WATER ============ -->
+  <!-- ============ FOOTER ============ -->
   <footer class="site-footer">
-    <div class="footer-syms" aria-hidden="true">
-      <svg class="sym earth"><use href="#sym-earth"/></svg>
-      <svg class="sym water"><use href="#sym-water"/></svg>
-      <svg class="sym air"><use href="#sym-air"/></svg>
-      <svg class="sym fire"><use href="#sym-fire"/></svg>
-    </div>
     <p>© 2026 Sena Bayram</p>
     <p class="small">
       Shell drawn with <a href="https://p5js.org/">p5.js</a> ·
@@ -203,5 +329,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
   <script src="assets/shell.js"></script>
+  <script src="assets/extras.js"></script>
 </body>
 </html>

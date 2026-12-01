@@ -5,8 +5,8 @@
    Premise 1 · RECIPROCITY: the site measures how fast the
      visitor moves and answers (fast = the ribs scatter).
    Premise 2 · TEMPORALITY: calm time grows the shell rib by
-     rib; rushing winds it back; after 19:00 the site turns
-     to its night plate.
+     rib; rushing winds it back; after 19:00 stars come out
+     behind the shell.
    They depend on each other: calm behaviour moves time
    forward, hurried behaviour moves it back.
 
@@ -41,10 +41,10 @@ const SETTINGS = {
 // flicker:  trembling (fire)
 // spin:     rotation speed (radians per second)
 const ELEMENTS = {
-  earth: { colours: ["#3d2614", "#8a5a2b", "#d2a265"], weight: 1.0, pull: 0.10, damping: 0.75, push: 3, wave: 0, breathe: 0,    flicker: 0,   spin: 0.02 },
-  water: { colours: ["#123a4a", "#2f7f94", "#9fd3da"], weight: 0.9, pull: 0.04, damping: 0.88, push: 5, wave: 7, breathe: 0,    flicker: 0,   spin: 0.05 },
-  air:   { colours: ["#2f3a48", "#6d7d93", "#b9c5d4"], weight: 0.6, pull: 0.02, damping: 0.94, push: 8, wave: 0, breathe: 0.03, flicker: 0,   spin: 0.08 },
-  fire:  { colours: ["#5a1a0a", "#d2521f", "#f6b649"], weight: 1.1, pull: 0.06, damping: 0.84, push: 7, wave: 0, breathe: 0,    flicker: 1.6, spin: 0.12 },
+  earth: { colours: ["#e9762b", "#ffb347", "#ffe08a"], weight: 1.0, pull: 0.10, damping: 0.75, push: 3, wave: 0, breathe: 0,    flicker: 0,   spin: 0.02 },
+  water: { colours: ["#1fa2c4", "#5fe0f0", "#e0fbff"], weight: 0.9, pull: 0.04, damping: 0.88, push: 5, wave: 7, breathe: 0,    flicker: 0,   spin: 0.05 },
+  air:   { colours: ["#b9a6ff", "#ff9ad5", "#8fd3ff"], weight: 0.7, pull: 0.02, damping: 0.94, push: 8, wave: 0, breathe: 0.03, flicker: 0,   spin: 0.08 },
+  fire:  { colours: ["#ff3b3b", "#ff7a1a", "#ffd23f"], weight: 1.1, pull: 0.06, damping: 0.84, push: 7, wave: 0, breathe: 0,    flicker: 1.6, spin: 0.12 },
 };
 
 
@@ -55,6 +55,7 @@ let speed = 0;             // smoothed pointer speed
 let gust = 0;              // 0–1, decays after G
 let night = false;
 let ribs = [];             // per-rib offset and velocity
+let stars = [];            // night sky
 let rotation = 0;
 let lastStatus = "";
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -66,6 +67,7 @@ function setup() {
   const c = createCanvas(box.clientWidth, box.clientHeight);
   c.parent("shell");
   for (let k = 0; k < SETTINGS.RIBS_MAX; k++) ribs.push({ ox: 0, oy: 0, vx: 0, vy: 0 });
+  for (let i = 0; i < 70; i++) stars.push({ x: random(0, 1), y: random(0, 1), r: random(1, 2.6) });
   if (reduceMotion) { calm = SETTINGS.SECONDS_TO_GROW; noLoop(); }
 }
 
@@ -101,8 +103,18 @@ function draw() {
   const radius = (th) => R * breath * exp(SETTINGS.GROWTH * (th - thetaMax));
   const at = (th, r) => createVector(cx + cos(th + rotation) * r, cy + sin(th + rotation) * r);
 
-  const ink = night ? [E.colours[1], E.colours[2], "#efe7d8"] : E.colours;
-  const c0 = color(ink[0]), c1 = color(ink[1]), c2 = color(ink[2]);
+  const c0 = color(E.colours[0]), c1 = color(E.colours[1]), c2 = color(E.colours[2]);
+
+  // TEMPORALITY: at night, stars appear behind the shell
+  if (night) {
+    noStroke();
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      fill(255, 255, 255, 120 + 100 * sin(t * 1.5 + i));
+      circle(s.x * width, s.y * height, s.r);
+    }
+    noFill();
+  }
   noFill();
 
   // Ribs, drawn from the centre outwards
@@ -155,7 +167,7 @@ function draw() {
 
   // Suture line: the spiral outline up to the newest rib
   const thetaNow = lerp(thetaStart, thetaMax, (visible - 1) / (SETTINGS.RIBS_MAX - 1));
-  stroke(night ? "#efe7d8" : "#2b2118");
+  stroke(255, 248, 236, 210);
   strokeWeight(1.2);
   beginShape();
   for (let th = 0.2; th <= thetaNow; th += 0.05) {
@@ -196,7 +208,7 @@ function checkNight() {
 function chooseElement(name) {
   element = name;
   document.body.dataset.element = name;
-  document.querySelectorAll(".plates button").forEach((b) =>
+  document.querySelectorAll(".elements button").forEach((b) =>
     b.setAttribute("aria-pressed", b.dataset.element === name ? "true" : "false"));
   if (reduceMotion && window.redraw) redraw();
 }
@@ -217,7 +229,7 @@ function updateStatus(grown, rushing) {
 }
 
 function connectPage() {
-  document.querySelectorAll(".plates button").forEach((b) =>
+  document.querySelectorAll(".elements button").forEach((b) =>
     b.addEventListener("click", () => chooseElement(b.dataset.element)));
 
   // Phone menu

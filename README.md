@@ -1,48 +1,52 @@
-# Sena Bayram · Sarmal
+# Sena Bayram — Portfolio
 
-Doğanın dört elementiyle açılan, acele edince dağılan bir sarmal: kişisel sitem.
+A personal site that grows like a shell: move slowly and it unfolds, rush and it comes apart.
 
-**Canlı site:** https://senabayramm.github.io/
+**Live site:** https://senabayramm.github.io/
 
-## Etkileşim vaadi
+## Interaction promise
 
-> Sena'yı tanımak bir sarmal gibidir: acele edersen dağılır, sakin kalırsan açılır.
+> Slow down. It grows.
 
-Hero'da ayçiçeği deseninde (altın açı, 137,5°) dizilmiş bir sarmal var. Ziyaretçi imleci ya da parmağını hızlı oynatırsa noktalar kaçar ve sarmal geri sarılır. Sakin kalırsa sarmal büyür. %60'ı açılınca ortada kıvrılıp uyuyan bir kedi belirir. Ziyaretçi sarmalın elementini (hava, su, toprak, ateş) seçebilir. Sayfayı kaydırdıkça her bölüm kendi elementine geçer: Hakkımda toprak, Projeler ateş, Spor & Video su, İletişim hava. İletişim bölümüne gelince kedi uyanır.
+The hero draws a shell as a logarithmic spiral, rib by rib. Calm movement grows it; fast movement scatters the ribs and winds the growth back. The visitor can switch the shell between four elements (Earth, Water, Air, Fire). Each element changes how the ribs behave and tints the whole site. After 19:00 the site switches to a night plate. The header mark turns as the shell grows, project cards appear one by one, and a small cat in the footer wakes up when you reach Contact.
 
-## Öncüller
+## Premises
 
-| Öncül | Davranışta | Kodda (`assets/sarmal.js`) |
+| Premise | In the experience | In the code (`assets/shell.js`) |
 |---|---|---|
-| Karşılıklılık (Reciprocity) | Site ziyaretçinin hızını fark eder; hızlıysa noktalar kaçar, yavaşsa toplanır. | `hizOrt`, `AYAR.HIZ_ESIGI`, `AYAR.KACIS_YARICAP` |
-| Zamansallık (Temporality) | Sakin geçen süre sarmalı büyütür; kedi zamanla belirir; 19:00–06:00 arası gece modu. | `sakinlik`, `AYAR.TAM_ACILMA_SN`, `AYAR.KEDI_ESIGI`, `geceyiKontrolEt()` |
+| Reciprocity | The site measures pointer speed and answers: rushing scatters the ribs. | `speed`, `SETTINGS.SPEED_LIMIT`, `SETTINGS.SCATTER_RADIUS` |
+| Temporality | Calm time grows the shell; rushing rewinds it; night plate after 19:00. | `calm`, `SETTINGS.SECONDS_TO_GROW`, `SETTINGS.REWIND_SPEED`, `checkNight()` |
 
-Birbirlerine bağlılar: sakinlik zamanı ilerletir, acele zamanı geri sarar (`AYAR.GERI_SARMA_HIZI`).
+They depend on each other: calm behaviour moves time forward, hurried behaviour moves it back.
 
-## Kütüphaneler
+## Libraries
 
-- **p5.js 1.9.4** (CDN, jsDelivr). Interaction Atlas'ta başladığım küme: **[KÜMENİN ADINI YAZ]**.
-- Değerlendirip kullanmadığım: **Three.js**, çünkü sarmal düz bir yüzeyde daha net okunuyor; 3B hem ağır hem de canlı değişiklikte bulmam zor olurdu. *(Kendi gerekçenle güncelle.)*
+- **p5.js 1.9.4** (via jsDelivr CDN). Interaction Atlas cluster I started from: **[WRITE THE CLUSTER NAME]**.
+- Considered but not used: **Three.js**. A flat, drawn shell reads more clearly than a 3D one, and Three.js would be heavier and harder to change live. *(Update with your own reason.)*
 
-## Erişilebilirlik
+## Accessibility
 
-- Klavye: `1` hava, `2` su, `3` toprak, `4` ateş; `Boşluk` rüzgâr (acele). Element düğmeleri Tab ile seçilebilir.
-- İçerik etkileşimsiz okunabilir; seçili element yalnızca renkle değil, kalın çerçeve ve alt çizgiyle de belirtilir.
-- `prefers-reduced-motion` açıksa sarmal hareketsiz ve baştan açık çizilir.
-- Gece modunu test etmek için: `https://senabayramm.github.io/?saat=22`
+- Keyboard: `1` Earth, `2` Water, `3` Air, `4` Fire, `G` a gust (the keyboard version of rushing). Element buttons work with Tab and Enter.
+- All content is readable without the interaction. The selected element is shown by border and underline, not colour alone.
+- With `prefers-reduced-motion`, the shell is drawn fully grown and still.
+- Test the night plate: `https://senabayramm.github.io/?hour=22`
 
-## Projeler
+## Projects
 
-- [Chrono Swarm](https://senabayramm.github.io/interaktif/): sürü hâlinde hareket eden seslerle dijital bir müzik uygulaması.
+- [Chrono Swarm](https://senabayramm.github.io/interaktif/): an eight-string harp where time ghosts and a swarm of sound orbs compose music.
+- [Ecosystem Equilibrium](https://senabayramm.github.io/ecosystem/): Agency premise study.
+- [Thermal Equilibrium & Inertia](https://senabayramm.github.io/feedback/): Feedback premise study.
+- [Echo & Tone Resonance](https://senabayramm.github.io/reciprocity/): Reciprocity premise study.
+- [Temporal Ghosting & Decay](https://senabayramm.github.io/temporplatiy/): Temporality premise study.
 
-## Kaynaklar
+## Credits
 
-- p5.js: https://p5js.org/ (LGPL-2.1)
-- NMED 3203 Interactive Media Applications lab.: öncüller ve okumalar
+- p5.js — https://p5js.org/ (LGPL-2.1)
+- NMED 3203 Interactive Media Applications lab: premises and readings
+- Shell, sunflower, cat and the project thumbnails are drawn in code / SVG for this site.
 - Hallnäs, L. & Redström, J. (2001). Slow Technology.
 - Dubberly, H., Pangaro, P. & Haque, U. (2009). What is interaction?
-- Sarmal, kedi ve Chrono Swarm küçük resmi kodla çizildi.
 
-## Yapay zekâ notu
+## AI note
 
-**[KENDİN YAZ]** Hangi araçları ne için kullandığını yaz. Örnek: "Claude'u kod iskeleti ve rehberin çevirisi için kullandım." Bir de reddettiğin ya da düzelttiğin bir öneri ekle. Örnek: "Önerilen bir ayarı değiştirdim, çünkü…"
+**[WRITE THIS YOURSELF]** Which tools you used and for what (for example, "Claude for the code structure and translating the brief"), and one example of something you rejected or changed.

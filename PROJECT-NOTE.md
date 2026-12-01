@@ -1,34 +1,33 @@
-# Proje notu · Sena Bayram · Sarmal
+# Project note — Sena Bayram
 
 <!--
-BU BİR İSKELETTİR. Rehber notun senin sözlerin olmasını istiyor.
-Köşeli parantezdeki her yeri kendi cümlelerinle doldur.
-Toplam 270–330 kelime olmalı (kaynakça sayılmaz).
+THIS IS A SKELETON. The brief requires the note to be in your own words.
+Replace every [bracket] with your own sentences. Total: 270–330 words (references not counted).
 -->
 
-## 1 · Vaat (~60 kelime)
+## 1 · Promise (~60 words)
 
-[Site ne vaat ediyor? "Acele edersen dağılır, sakin kalırsan açılır." Bu neden sensin: spiral sevgin, gece, kediler, katman katman üretmen. Ziyaretçi vaadi nasıl keşfediyor: imleci hızlı oynatınca dağılan noktaları görüyor.]
+[What the site promises: "Slow down. It grows." Why it fits how you work: in layers, from a small core outwards. How a visitor discovers it: the shell scatters the moment they move fast.]
 
-## 2 · Öncüller ve kuram (~130 kelime)
+## 2 · Premises and theory (~130 words)
 
-[Karşılıklılık: site hızını fark ediyor, kaçıyor ya da toplanıyor.]
-[Zamansallık: sakin süre sarmalı büyütüyor, kedi zamanla geliyor, gece modu var.]
-[Birbirini nasıl etkiliyorlar: sakinlik zamanı ilerletiyor, acele geri sarıyor.]
+[Reciprocity: the site measures speed and answers.]
+[Temporality: calm time grows the shell, rushing rewinds it, night plate after 19:00.]
+[How they depend on each other.]
 
-[Okuma 1, Hallnäs & Redström (2001): yavaşlığın düşünmeye alan açtığı fikri, kendi cümlelerinle. Verdiğin karar: tam açılma 30 saniye sürüyor. Sınırı: aceleci bir ziyaretçi sıkılıp gidebilir.]
+[Reading 1 — Hallnäs & Redström (2001): the idea that slowness leaves room for reflection, in your words. The decision it shaped: the shell takes 25 calm seconds to grow. A limit: an impatient visitor may leave before it grows.]
 
-[Okuma 2, Dubberly vd. (2009): etkileşimin bir döngü olduğu, sistemin ölçüp cevap verdiği fikri, kendi cümlelerinle. Verdiğin karar: hız eşiği ve kaçış. Sınırı: site yalnızca hızı ölçüyor, niyeti bilemiyor.]
+[Reading 2 — Dubberly et al. (2009): interaction as a loop where a system measures and responds, in your words. The decision it shaped: the speed limit and scatter. A limit: the site measures speed, not intention.]
 
-## 3 · Kütüphaneler ve kararlar (~60 kelime)
+## 3 · Libraries and decisions (~60 words)
 
-[p5.js'i neden seçtin, Atlas karşılaştırmasında ne gördün. Neden Three.js değil. Savunacağın bir karar, örneğin dört element.]
+[Why p5.js, what the Atlas comparison showed, why not Three.js. One decision you'd defend: e.g. four elements that change the rules, not just the colours.]
 
-## 4 · Testin bana öğrettikleri (~50 kelime)
+## 4 · What testing taught me (~50 words)
 
-[Siteyi bir arkadaşına açıklamadan göster. Ne yaptı, seni ne şaşırttı, neyi değiştirdin?]
+[Show the site to a friend without explaining. What did they do? What surprised you? What did you change?]
 
-## Kaynakça
+## References
 
-- Dubberly, H., Pangaro, P. & Haque, U. (2009). What is interaction? Are there different types? *interactions*, 16(1). [LAB KAYNAKÇASINDAKİ LİNK]
-- Hallnäs, L. & Redström, J. (2001). Slow Technology: Designing for Reflection. *Personal and Ubiquitous Computing*, 5(3). [LAB KAYNAKÇASINDAKİ LİNK]
+- Dubberly, H., Pangaro, P. & Haque, U. (2009). What is interaction? Are there different types? *interactions*, 16(1). [LINK FROM THE LAB BIBLIOGRAPHY]
+- Hallnäs, L. & Redström, J. (2001). Slow Technology: Designing for Reflection. *Personal and Ubiquitous Computing*, 5(3). [LINK FROM THE LAB BIBLIOGRAPHY]

@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
-  <rect width="600" height="400" fill="#0b0d1a"/>
-  <g fill="none" stroke-width="3" stroke-linecap="round">
-    <circle cx="300" cy="200" r="60" stroke="#7a4fd6" stroke-dasharray="4 14"/>
-    <circle cx="300" cy="200" r="110" stroke="#4fc3d0" stroke-dasharray="2 18"/>
-    <circle cx="300" cy="200" r="160" stroke="#f2a93b" stroke-dasharray="6 22"/>
-  </g>
-  <g fill="#ece8f5">
-    <circle cx="360" cy="200" r="6"/><circle cx="300" cy="90" r="5"/><circle cx="160" cy="250" r="4"/>
-    <circle cx="420" cy="300" r="5"/><circle cx="250" cy="150" r="3"/><circle cx="455" cy="170" r="4"/>
-  </g>
-  <text x="300" y="370" font-family="sans-serif" font-size="22" fill="#a7a2b8" text-anchor="middle">CHRONO SWARM</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400"><rect width="600" height="400" fill="#16130f"/><line x1="40" x2="560" y1="50" y2="50" stroke="#d2a265" stroke-width="1.0" opacity=".7"/><line x1="40" x2="560" y1="86" y2="86" stroke="#d2a265" stroke-width="1.2" opacity=".7"/><line x1="40" x2="560" y1="122" y2="122" stroke="#d2a265" stroke-width="1.4" opacity=".7"/><line x1="40" x2="560" y1="158" y2="158" stroke="#d2a265" stroke-width="1.6" opacity=".7"/><line x1="40" x2="560" y1="194" y2="194" stroke="#d2a265" stroke-width="1.8" opacity=".7"/><line x1="40" x2="560" y1="230" y2="230" stroke="#d2a265" stroke-width="2.0" opacity=".7"/><line x1="40" x2="560" y1="266" y2="266" stroke="#d2a265" stroke-width="2.2" opacity=".7"/><line x1="40" x2="560" y1="302" y2="302" stroke="#d2a265" stroke-width="2.4" opacity=".7"/><circle cx="225" cy="117" r="7" fill="#e3a35f" opacity=".9"/><circle cx="393" cy="64" r="4" fill="#e3a35f" opacity=".9"/><circle cx="480" cy="88" r="6" fill="#e3a35f" opacity=".9"/><circle cx="358" cy="69" r="8" fill="#e3a35f" opacity=".9"/><circle cx="169" cy="59" r="4" fill="#e3a35f" opacity=".9"/><circle cx="282" cy="254" r="4" fill="#e3a35f" opacity=".9"/><circle cx="183" cy="86" r="8" fill="#e3a35f" opacity=".9"/><circle cx="277" cy="70" r="8" fill="#e3a35f" opacity=".9"/><circle cx="123" cy="154" r="9" fill="#e3a35f" opacity=".9"/><circle cx="381" cy="71" r="8" fill="#e3a35f" opacity=".9"/><circle cx="180" cy="90" r="14" fill="none" stroke="#9fd3da" stroke-dasharray="3 4"/><circle cx="270" cy="150" r="14" fill="none" stroke="#9fd3da" stroke-dasharray="3 4"/><circle cx="360" cy="210" r="14" fill="none" stroke="#9fd3da" stroke-dasharray="3 4"/><text x="28" y="372" font-family="Georgia,serif" font-style="italic" font-size="18" fill="#a89a86">Temporality × Emergence</text></svg>

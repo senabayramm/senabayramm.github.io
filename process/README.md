@@ -1,9 +1,9 @@
-# Süreç görselleri
+# Process
 
-Bu klasöre en az şunları koy (kâğıda çizip telefonla çekmen yeterli):
+Add at least these (phone photos of paper sketches are fine) and write one caption under each:
 
-1. `wireframe-hero.jpg`: hero'nun kutu çizimi (başlık, sarmal, element düğmeleri). *Altyazı: …*
-2. `wireframe-projeler.jpg`: projeler bölümünün kutu çizimi. *Altyazı: …*
-3. `eskiz-etkilesim.jpg`: etkileşim akışı. Örnek: "hızlı → dağılır, yavaş → büyür → kedi". *Altyazı: …*
+1. `wireframe-hero.jpg`: hero layout (title, shell, element buttons). *Caption: …*
+2. `wireframe-projects.jpg`: projects section layout. *Caption: …*
+3. `sketch-interaction.jpg`: interaction flow, e.g. "move fast → ribs scatter → growth rewinds; stay calm → shell grows". *Caption: …*
 
-Her görselin altına burada bir cümlelik açıklama yaz: ne düşündün, sonra neyi değiştirdin?
+Each caption: what you first planned, and what changed in the final version.

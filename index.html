@@ -1,130 +1,191 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sena Bayram · Sarmal</title>
-  <meta name="description" content="Sena Bayram'ın kişisel sitesi. Acele edersen dağılır, sakin kalırsan açılır.">
+  <title>Sena Bayram — New Media &amp; Communication</title>
+  <meta name="description" content="Portfolio of Sena Bayram. A site that grows like a shell: move slowly and it unfolds.">
   <link rel="stylesheet" href="assets/style.css">
 </head>
-<body data-element="hava">
+<body>
 
-  <a class="atla" href="#hakkimda">İçeriğe geç</a>
+  <a class="skip" href="#about">Skip to content</a>
 
-  <!-- Arka plandaki spiral (p5.js burada çizer) -->
-  <div id="sarmal" aria-hidden="true"></div>
-
-  <!-- ============ BAŞLIK & NAVİGASYON ============ -->
-  <header class="ust">
-    <a class="logo" href="#hero" aria-label="Sena Bayram, başa dön">
-      <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
-        <path d="M20 20 m0 0 a2 2 0 0 1 2 2 a4 4 0 0 1 -4 4 a6 6 0 0 1 -6 -6 a8 8 0 0 1 8 -8 a10 10 0 0 1 10 10 a12 12 0 0 1 -12 12 a14 14 0 0 1 -14 -14"
-              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <!-- ============ HEADER & NAVIGATION ============ -->
+  <header class="site-header">
+    <a class="mark" href="#top" aria-label="Sena Bayram, back to top">
+      <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true">
+        <path d="M21 20a1.5 1.5 0 0 1-1.5 1.5 3 3 0 0 1-3-3 4.5 4.5 0 0 1 4.5-4.5 6.5 6.5 0 0 1 6.5 6.5 9 9 0 0 1-9 9 12 12 0 0 1-12-12A15 15 0 0 1 22 2.5"
+              fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
       </svg>
       <span>Sena Bayram</span>
     </a>
-    <button class="menu-dugme" aria-expanded="false" aria-controls="menu">Menü</button>
-    <nav id="menu" aria-label="Ana menü">
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
       <ul>
-        <li><a href="#hakkimda">Hakkımda</a></li>
-        <li><a href="#projeler">Projeler</a></li>
-        <li><a href="#akis">Spor &amp; Video</a></li>
-        <li><a href="#iletisim">İletişim</a></li>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#projects">My Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
+  <main id="top">
     <!-- ============ HERO ============ -->
-    <section id="hero" class="hero" data-element="secili">
-      <p class="ust-yazi">Sena'yı tanımak bir sarmal gibidir.</p>
-      <h1>Acele edersen dağılır,<br>sakin kalırsan açılır.</h1>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <p class="eyebrow">New Media &amp; Communication · Portfolio</p>
+        <h1 id="hero-title">Slow down.<br><em>It grows.</em></h1>
+        <p class="lede">This site grows the way a shell does, one layer at a time.
+          Move gently and it unfolds. Rush, and it comes apart.</p>
 
-      <p class="ipucu">Fareni ya da parmağını yavaşça gezdir. Hızlanırsan sarmal kaçar.
-        <span class="klavye-ipucu">Klavye: <kbd>1</kbd>–<kbd>4</kbd> element seçer, <kbd>Boşluk</kbd> rüzgâr estirir.</span></p>
+        <fieldset class="plates">
+          <legend>Choose an element</legend>
+          <button data-element="earth" aria-pressed="true"><span>I</span> Earth</button>
+          <button data-element="water" aria-pressed="false"><span>II</span> Water</button>
+          <button data-element="air"   aria-pressed="false"><span>III</span> Air</button>
+          <button data-element="fire"  aria-pressed="false"><span>IV</span> Fire</button>
+        </fieldset>
 
-      <div class="elementler" role="group" aria-label="Sarmalın elementi">
-        <button data-sec="hava"   aria-pressed="true">🌬️ Hava</button>
-        <button data-sec="su"     aria-pressed="false">💧 Su</button>
-        <button data-sec="toprak" aria-pressed="false">🌱 Toprak</button>
-        <button data-sec="ates"   aria-pressed="false">🔥 Ateş</button>
+        <p class="keys">Keyboard: <kbd>1</kbd>–<kbd>4</kbd> elements · <kbd>G</kbd> a gust of wind</p>
       </div>
 
-      <div class="ilerleme">
-        <div class="cubuk" aria-hidden="true"><span id="cubuk-dolu"></span></div>
-        <p id="durum" role="status" aria-live="polite">Sarmal yeni açılıyor…</p>
+      <figure class="hero-figure">
+        <div id="shell" aria-hidden="true"></div>
+        <figcaption>
+          <span class="fig">Fig. 1</span>
+          <span id="status" role="status" aria-live="polite">A shell, waiting for your patience.</span>
+          <span class="meter" aria-hidden="true"><span id="meter-fill"></span></span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ ABOUT ME ============ -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="section-head">
+        <p class="number">No. 01</p>
+        <h2 id="about-title">About Me</h2>
       </div>
-    </section>
-
-    <!-- ============ HAKKIMDA · TOPRAK ============ -->
-    <section id="hakkimda" class="bolum" data-element="toprak">
-      <p class="etiket">🌱 Toprak · kökler</p>
-      <h2>Hakkımda</h2>
-      <!-- BU METNİ KENDİ CÜMLELERİNLE YENİDEN YAZ -->
-      <p>Ben Sena. Yeni Medya ve İletişim 3. sınıf öğrencisiyim. Ben çok elementli bir insanım:
-        geceyi, kedileri, doğayı ve iyi bir yemeği seviyorum.</p>
-      <p>Doğadaki spiral desenlere bakmayı çok seviyorum: ayçiçeğinin ortası, bir salyangoz kabuğu,
-        kıvrılıp uyuyan bir kedi. Üretirken de böyle çalışıyorum: acele etmeden, katman katman,
-        merkezden dışarı doğru.</p>
-      <ul class="ilgiler" aria-label="İlgi alanlarım">
-        <li>Video çekmek</li><li>Kurgu</li><li>Spor</li><li>Gece</li><li>Kediler</li><li>Doğa</li><li>Spiraller</li>
-      </ul>
-    </section>
-
-    <!-- ============ PROJELER · ATEŞ ============ -->
-    <section id="projeler" class="bolum" data-element="ates">
-      <p class="etiket">🔥 Ateş · ürettiklerim</p>
-      <h2>Projeler</h2>
-      <p>Bu derste ürettiklerim. Kartlar sarmal sırasıyla, yavaşça açılır.</p>
-
-      <div class="kartlar">
-        <!-- Her proje için bu <article> bloğunu kopyala -->
-        <article class="kart">
-          <img src="assets/chrono-swarm.svg" alt="Chrono Swarm: koyu zeminde sürü hâlinde dönen renkli noktalar" width="600" height="400">
-          <div class="kart-yazi">
-            <h3>Chrono Swarm</h3>
-            <p>Sürü hâlinde hareket eden seslerle dijital bir müzik uygulaması.</p>
-            
-            <a href="https://senabayramm.github.io/interaktif/">Projeyi aç →</a>
-          </div>
-        </article>
+      <div class="section-body about-grid">
+        <div>
+          <!-- REWRITE THIS IN YOUR OWN WORDS -->
+          <p class="intro">I'm Sena Bayram, a third-year New Media and Communication student.
+            I work with moving images: shooting, editing and finding the rhythm of a piece.</p>
+          <p>I'm increasingly interested in interfaces that respond to the people using them,
+            where timing matters as much as layout. I build in layers: start from a small core,
+            then let every pass add structure.</p>
+          <dl class="facts">
+            <div><dt>Focus</dt><dd>Video production, editing &amp; motion</dd></div>
+            <div><dt>Exploring</dt><dd>Interactive media, creative coding</dd></div>
+            <div><dt>Also</dt><dd>Sports content</dd></div>
+          </dl>
+        </div>
+        <img class="specimen" src="assets/sunflower.svg" alt="" width="200" height="200">
       </div>
     </section>
 
-    <!-- ============ SPOR & VİDEO · SU ============ -->
-    <section id="akis" class="bolum" data-element="su">
-      <p class="etiket">💧 Su · akış</p>
-      <h2>Spor &amp; Video</h2>
-      <!-- BU METNİ KENDİ CÜMLELERİNLE YENİDEN YAZ -->
-      <p>Spor yaparken de kurgu yaparken de aradığım şey aynı: ritim ve akış.
-        Bir antrenman da bir video da doğru temposunu bulduğunda akmaya başlar.</p>
+    <!-- ============ MY PROJECTS ============ -->
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="section-head">
+        <p class="number">No. 02</p>
+        <h2 id="projects-title">My Projects</h2>
+      </div>
+      <div class="section-body">
+        <div class="cards">
+          <!-- Copy one <article> for every course project -->
+          <article class="card">
+            <img src="assets/chrono-swarm.svg" alt="Chrono Swarm: eight glowing strings with orbs drifting between them" width="600" height="400">
+            <div class="card-text">
+              <p class="card-meta">Temporality × Emergence</p>
+              <h3>Chrono Swarm</h3>
+              <p>An eight-string harp where time ghosts and a swarm of sound orbs compose music together.</p>
+              <a href="interaktif/">Open project <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="card">
+            <img src="assets/ecosystem.svg" alt="Ecosystem Equilibrium: translucent green cells of different sizes" width="600" height="400">
+            <div class="card-text">
+              <p class="card-meta">Premise study · Agency</p>
+              <h3>Ecosystem Equilibrium</h3>
+              <p>Inject energy and grow organisms; every action shifts the balance of a small ecosystem.</p>
+              <a href="ecosystem/">Open project <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="card">
+            <img src="assets/feedback.svg" alt="Thermal Equilibrium: curved bands moving from cool blue to hot orange" width="600" height="400">
+            <div class="card-text">
+              <p class="card-meta">Premise study · Feedback</p>
+              <h3>Thermal Equilibrium &amp; Inertia</h3>
+              <p>Heat and cool a system that resists change, so its state stays readable.</p>
+              <a href="feedback/">Open project <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="card">
+            <img src="assets/reciprocity.svg" alt="Echo &amp; Tone Resonance: two sets of overlapping concentric rings" width="600" height="400">
+            <div class="card-text">
+              <p class="card-meta">Premise study · Reciprocity</p>
+              <h3>Echo &amp; Tone Resonance</h3>
+              <p>A dialogue in sound: the system answers according to the rhythm of your actions.</p>
+              <a href="reciprocity/">Open project <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="card">
+            <img src="assets/temporality.svg" alt="Temporal Ghosting: a light trace fading as it moves across a dark ground" width="600" height="400">
+            <div class="card-text">
+              <p class="card-meta">Premise study · Temporality</p>
+              <h3>Temporal Ghosting &amp; Decay</h3>
+              <p>Leave traces that age and fade, so time becomes something you can see.</p>
+              <a href="temporplatiy/">Open project <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- ============ İLETİŞİM · HAVA ============ -->
-    <section id="iletisim" class="bolum" data-element="hava">
-      <p class="etiket">🌬️ Hava · mesajın uçsun</p>
-      <h2>İletişim</h2>
-      <p id="kedi-yazi">Kedi uyanık, seni bekliyor. Bir mesaj bırak, rüzgâr getirsin.</p>
-      <ul class="iletisim-liste">
-        <li><a href="mailto:senab844844@gmail.com">✉️ senab844844@gmail.com</a></li>
-        <li><a href="https://www.instagram.com/senabayramm/" rel="noopener">📷 Instagram · @senabayramm</a></li>
-        <li><a href="https://github.com/senabayramm" rel="noopener">💻 GitHub · senabayramm</a></li>
-      </ul>
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="section-head">
+        <p class="number">No. 03</p>
+        <h2 id="contact-title">Contact</h2>
+      </div>
+      <div class="section-body">
+        <p class="intro">Open to collaborations, video work and internships.</p>
+        <ul class="contact-list">
+          <li><span>Email</span><a href="mailto:senab844844@gmail.com">senab844844@gmail.com</a></li>
+          <li><span>Instagram</span><a href="https://www.instagram.com/senabayramm/" rel="noopener">@senabayramm</a></li>
+          <li><span>GitHub</span><a href="https://github.com/senabayramm" rel="noopener">senabayramm</a></li>
+        </ul>
+      </div>
     </section>
   </main>
 
-  <!-- ============ ALTBİLGİ ============ -->
-  <footer class="alt">
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
     <p>© 2026 Sena Bayram</p>
-    <p class="kucuk">
-      Sarmal <a href="https://p5js.org/">p5.js</a> ile çizildi ·
-      NMED 3203 Interactive Media Applications lab. ·
-      <a href="https://github.com/senabayramm/senabayramm.github.io#kaynaklar">Kaynaklar</a> ·
-      <a href="#hero">Başa dön ↑</a>
+    <p class="small">
+      Shell drawn with <a href="https://p5js.org/">p5.js</a> ·
+      Made for NMED 3203 Interactive Media Applications lab. ·
+      <a href="https://github.com/senabayramm/senabayramm.github.io#credits">Credits</a> ·
+      <a href="#top">Back to top ↑</a>
     </p>
+
+    <!-- Small sleeping cat. It wakes up when you reach Contact. -->
+    <svg class="cat" viewBox="0 0 120 70" width="96" height="56" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 58c-6-18 10-34 38-34 26 0 44 12 44 26 0 6-4 9-10 9H26"/>
+        <path d="M100 50c8 2 12 8 6 12-6 4-30 3-40 0"/>
+        <path d="M26 58c-6-2-10-8-8-16l2-12 7 7c4-2 9-2 13 0l7-7 2 12c2 6 0 12-6 16"/>
+      </g>
+      <g class="eyes-closed" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M27 45q3 2 6 0"/><path d="M37 45q3 2 6 0"/>
+      </g>
+      <g class="eyes-open" fill="currentColor">
+        <circle cx="30" cy="45" r="1.8"/><circle cx="40" cy="45" r="1.8"/>
+      </g>
+    </svg>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
-  <script src="assets/sarmal.js"></script>
+  <script src="assets/shell.js"></script>
 </body>
 </html>
